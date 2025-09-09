@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redablog IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* Custom styles for tables within the generated content area */
+      .prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5em;
+        margin-bottom: 1.5em;
+        font-size: 0.9em;
+      }
+      .prose th, .prose td {
+        border: 1px solid #d1d5db; /* gray-300 for borders */
+        padding: 0.75rem 1rem;
+        text-align: left;
+      }
+      .prose thead {
+        background-color: #f3f4f6; /* gray-100 for header */
+      }
+      .prose thead th {
+        font-weight: 600;
+        color: #111827; /* gray-900 for header text */
+      }
+      .prose tbody tr:nth-child(even) {
+        background-color: #f9fafb; /* gray-50 for even rows */
+      }
+
+      .dark .prose th, .dark .prose td {
+        border-color: #4b5563; /* gray-600 */
+      }
+      .dark .prose thead {
+        background-color: #374151; /* gray-700 */
+      }
+       .dark .prose thead th {
+        color: #f9fafb; /* gray-50 */
+      }
+      .dark .prose tbody tr:nth-child(even) {
+        background-color: #1f2937; /* gray-800 */
+      }
+
+      /* Highlight animation for applying agent hooks */
+      @keyframes highlight-bg {
+        from {
+          background-color: #dcfce7; /* brand-green-100 */
+        }
+        to {
+          background-color: transparent;
+        }
+      }
+      .dark @keyframes highlight-bg {
+        from {
+          background-color: rgba(22, 163, 74, 0.2); /* brand-green-600 with alpha */
+        }
+        to {
+          background-color: transparent;
+        }
+      }
+      .highlight-section {
+        animation: highlight-bg 2s ease-out;
+      }
+
+      @media print {
+        /* Hide all UI elements that are not part of the eBook content */
+        aside,
+        #ebook-page-header,
+        #ebook-form-container,
+        #ebook-preview-header {
+            display: none !important;
+        }
+
+        /* Reset styles on ALL parent containers to prevent them from clipping the content.
+           This is the key to ensuring the entire eBook prints, not just the visible part. */
+        body, #root, #root > div, main, #ebook-creator-page, #ebook-output-container {
+            position: static !important;
+            display: block !important;
+            width: auto !important;
+            height: auto !important;
+            max-height: none !important; /* Critical fix for scrolling containers */
+            overflow: visible !important; /* Critical fix for scrolling containers */
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: none !important;
+        }
+
+        /* Style the actual eBook content for printing */
+        #ebook-output {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            background-color: #fff !important;
+            font-size: 12pt;
+            color: #000 !important;
+            /* Ensure prose styles are printer-friendly */
+            --tw-prose-body: #000;
+            --tw-prose-headings: #000;
+            --tw-prose-lead: #000;
+            --tw-prose-bold: #000;
+            --tw-prose-counters: #000;
+            --tw-prose-bullets: #000;
+        }
+
+        /* Define page margins */
+        @page {
+            margin: 1in;
+        }
+
+        @page :first {
+            margin: 0;
+        }
+
+        /* Page break controls for professional layout */
+        #ebook-output h1, #ebook-output h2, #ebook-output h3 {
+            page-break-after: avoid;
+            page-break-inside: avoid;
+        }
+
+        #ebook-output .ebook-cover {
+            max-width: 100%;
+            height: 100vh;
+            object-fit: contain;
+            display: block;
+            page-break-after: always; /* Cover gets its own page */
+        }
+
+        .ebook-chapter {
+            page-break-before: always; /* Each chapter starts on a new page */
+        }
+    }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-green': {
+                '50': '#f0fdf4',
+                '100': '#dcfce7',
+                '200': '#bbf7d0',
+                '300': '#86efac',
+                '400': '#4ade80',
+                '500': '#22c55e',
+                '600': '#16a34a',
+                '700': '#15803d',
+                '800': '#166534',
+                '900': '#14532d',
+              },
+              'brand-dark': '#1e293b',
+              'brand-light': '#f1f5f9',
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.8.2",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.542.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
